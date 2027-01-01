@@ -3,6 +3,17 @@
 Every version of FFXIV Timer and what changed in it, newest first. Dates are the day I released
 each one.
 
+## v0.13.1 (2027-01-01)
+
+Fixed
+- **Streamer Mode:** a live preview taller than its box got a scroll bar at the bottom as well as the
+  one at the side, and could be moved 15 pixels sideways. It now takes the room that is really left
+  and only scrolls up and down. Going from a tall overlay to a short one shows the short one as
+  large as it fits.
+
+Only the preview in the dialog changed. Overlays, their sizes and their addresses are as in v0.13.0,
+and so are the timers, settings and data.
+
 ## v0.13.0 (2027-01-01)
 
 Added

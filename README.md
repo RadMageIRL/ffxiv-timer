@@ -1,4 +1,4 @@
-# FFXIV Timer v0.13.0
+# FFXIV Timer v0.13.1
 
 Eorzea Time, weather forecasts, weather transitions, resets, timed gathering nodes, market board
 prices and crafting costs for FINAL FANTASY XIV. No account and nothing to install. Your settings stay in your browser;

@@ -19,6 +19,7 @@ import { build } from '../tools/build.mjs';
 import { findChrome, launchChrome } from './lib/cdp.mjs';
 import { serve } from '../tools/lib/static-server.mjs';
 import { fakeUniversalis } from './lib/fake-universalis.mjs';
+import { previewCheck } from './streamer-preview.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const shotsArg = process.argv.indexOf('--shots');
@@ -955,6 +956,20 @@ try {
     await page.waitFor(READY);
     assert.equal(await page.eval("document.getElementById('news').open"), false);
     assert.deepEqual(page.problems, []);
+  });
+
+  await test('Streamer Mode: a preview taller than its box scrolls up and down and never sideways, with scroll bars that take width and ones that do not', async () => {
+    const many = 'eorzea-clock,day-night,weather-change,daily-reset,mini-cactpot,grand-company,leves,weekly-reset,housing-entry,jumbo-cactpot-aether,all-nodes,weather-middle-la-noscea';
+    for (const [width, height, mobile] of [[1280, 900, false], [390, 560, false], [390, 560, true]]) {
+      const page = await chrome.newPage();
+      await page.emulate({ timezone: 'America/Chicago', locale: 'en-US' });
+      await page.viewport(width, height, mobile);
+      await page.goto(`${servers.proxy.origin}/ffxiv/`);
+      await page.waitFor(READY);
+      await previewCheck(page, { many, few: 'daily-reset', bars: !mobile });
+      assert.deepEqual(page.problems, []);
+      await page.close();
+    }
   });
 
   await test('Latest news on GitHub Pages: no feeds there, so it points to radmagelabs.com/ffxiv/ and the Lodestone', async () => {
