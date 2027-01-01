@@ -3,10 +3,10 @@
 //   node tools/screenshot.mjs
 //
 // The GitHub Pages build in headless Chrome, a fresh profile (so the default starred zones),
-// 1440 wide, en-US in the Europe/London time zone, with the clock started at a fixed moment so the
-// image can be taken again exactly: ET 12:05 on the 17th Sun of the 4th Umbral Moon, Rain in
-// Middle La Noscea, Snow in Urqopacha, Blizzards in Eureka Pagos. Cropped below Weather now.
-// Retake it whenever the dashboard's look changes.
+// 1480 wide (the header shows Streamer Mode there), en-US in the Europe/London time zone, with the
+// clock started at a fixed moment so the image can be taken again exactly: ET 12:05 on the 17th Sun
+// of the 4th Umbral Moon, Rain in Middle La Noscea, Snow in Urqopacha, Blizzards in Eureka Pagos.
+// Cropped below Weather now. Retake it whenever the dashboard's look changes.
 import { mkdirSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -21,7 +21,7 @@ const server = await serve({ mounts: [{ prefix: '/ffxiv-timer/', dir: pages.appD
 const chrome = await launchChrome();
 try {
   const page = await chrome.newPage();
-  await page.viewport(1440, 1100);
+  await page.viewport(1480, 1100);
   await page.emulate({ timezone: 'Europe/London', locale: 'en-US' });
   await page.startClockAt(AT);
   await page.goto(`${server.origin}/ffxiv-timer/#zone=eureka-pagos&fz=eureka-pagos&prev=fog&to=heat-waves`);

@@ -4,7 +4,7 @@ Eorzea Time, weather forecasts, weather transitions, resets, timed gathering nod
 prices and crafting costs for FINAL FANTASY XIV. No account and nothing to install. Your settings stay in your browser;
 the page asks for nothing beyond itself until you open Latest news or Market & Crafting.
 
-![FFXIV Timer at ET 12:05 on the 17th Sun of the 4th Umbral Moon: rain in Middle La Noscea, snow in Urqopacha and blizzards in Eureka Pagos, with the next weather changes and sunset in the Upcoming timeline](screenshots/ffxiv-timer.png)
+![FFXIV Timer v0.13.0 at ET 12:05 on the 17th Sun of the 4th Umbral Moon: Streamer Mode in the header, rain in Middle La Noscea, snow in Urqopacha and blizzards in Eureka Pagos, with the next weather changes and sunset in the Upcoming timeline](screenshots/ffxiv-timer.png)
 
 The build is made to be served at two addresses, with the first as the canonical one:
 
