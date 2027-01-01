@@ -112,6 +112,8 @@ the top of the page (on a phone, at the bottom), pick timers and a look, watch t
 and copy the address. Everything is in that address. There is no account and nothing to install,
 nothing is saved, and every browser source can have its own.
 
+![Streamer Mode open over the page: Eorzea Time, the next weather period and the next gathering nodes picked and in order, the layout, background and text size under the live preview of the overlay, the recommended source size, the overlay address, and the Copy OBS URL button](screenshots/streamer-mode.png)
+
 ### Add it to OBS
 
 1. In Streamer Mode, press **Copy OBS URL**, and note the recommended width and height shown under
