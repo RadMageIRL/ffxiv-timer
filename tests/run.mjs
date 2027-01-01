@@ -13,6 +13,7 @@ import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
 import { compareWeather } from '../tools/lib/compare-weather.mjs';
 import { build, localRefs, TARGETS } from '../tools/build.mjs';
+import { streamerTests } from './streamer.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const require = createRequire(import.meta.url);
@@ -1151,6 +1152,9 @@ test('js/weather-data.js is exactly what the generator builds from the cached ga
   if (!existsSync(cache)) { console.log('  (skipped: run node tools/build-weather.mjs once to cache the game tables)'); return; }
   execFileSync(process.execPath, [join(ROOT, 'tools', 'build-weather.mjs'), '--check', '--csv', cache], { stdio: 'pipe' });
 });
+
+// ---- Streamer Mode ----
+streamerTests(test);
 
 await Promise.all(pending);
 console.log(`${passed} passed, ${failed} failed`);

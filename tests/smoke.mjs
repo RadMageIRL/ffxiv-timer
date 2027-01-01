@@ -332,15 +332,17 @@ try {
       // The day before the US change to daylight time: the next weekly reset is already in CDT.
       ['America/Chicago', Date.UTC(2027, 2, 13, 12), 'America/Chicago (CST)', ['Today 09:00 AM CST', 'every day, 15:00 UTC', true], ['Tue 03:00 AM CDT', 'every Tuesday, 08:00 UTC', false]],
     ];
+    // Chrome 159 writes London's winter time as GMT+0, earlier versions as GMT. Both are right.
+    const gmt = (text) => typeof text === 'string' ? text.replace(/GMT\+0(?!\d)/g, 'GMT') : text;
     for (const [tz, at, zone, daily, weekly] of cases) {
       const page = await chrome.newPage();
       await page.emulate({ timezone: tz, locale: 'en-US' });
       await page.startClockAt(at);
       await page.goto(`${servers.github.origin}/ffxiv-timer/`);
       await page.waitFor(READY);
-      assert.ok((await page.eval("document.getElementById('resets-zone').textContent")).startsWith(`Times are in your time zone, ${zone}, with UTC beside each one`), tz);
-      assert.deepEqual(await resetText(page, 'daily'), daily, `${tz} daily`);
-      assert.deepEqual(await resetText(page, 'weekly'), weekly, `${tz} weekly`);
+      assert.ok(gmt(await page.eval("document.getElementById('resets-zone').textContent")).startsWith(`Times are in your time zone, ${zone}, with UTC beside each one`), tz);
+      assert.deepEqual((await resetText(page, 'daily')).map(gmt), daily, `${tz} daily`);
+      assert.deepEqual((await resetText(page, 'weekly')).map(gmt), weekly, `${tz} weekly`);
       assert.deepEqual(page.problems, []);
     }
   });

@@ -80,7 +80,8 @@ export function build(name, { outRoot = ROOT } = {}) {
   mkdirSync(appDir, { recursive: true });
 
   let html = readFileSync(join(ROOT, 'index.html'), 'utf8');
-  const files = localRefs(html);
+  const overlay = readFileSync(join(ROOT, 'overlay.html'), 'utf8'); // the page Streamer Mode's addresses open in OBS
+  const files = [...new Set([...localRefs(html), ...localRefs(overlay)])];
   const stamps = {};
   for (const ref of files) {
     const src = join(ROOT, ref), dest = join(appDir, ref);
@@ -90,7 +91,9 @@ export function build(name, { outRoot = ROOT } = {}) {
     // The stamp is of the bytes deployed.
     stamps[ref] = createHash('sha256').update(readFileSync(dest)).digest('hex').slice(0, 10);
   }
-  html = html.replace(/\b(src|href)="([^"?#]+)"/g, (all, attr, ref) => (stamps[ref] ? `${attr}="${ref}?v=${stamps[ref]}"` : all));
+  const stamped = (page) => page.replace(/\b(src|href)="([^"?#]+)"/g, (all, attr, ref) => (stamps[ref] ? `${attr}="${ref}?v=${stamps[ref]}"` : all));
+  html = stamped(html);
+  writeFileSync(join(appDir, 'overlay.html'), stamped(overlay));
 
   const bases = basePaths(t);
   const canonical = TARGETS.canonical === 'self' ? t.urls[0] : TARGETS.canonical;
@@ -131,7 +134,7 @@ export function build(name, { outRoot = ROOT } = {}) {
   if (t.mount) writeFileSync(join(outDir, '404.html'), notFoundPage(bases));
   // GitHub Pages would otherwise run the files through Jekyll.
   if (name === 'pages') writeFileSync(join(outDir, '.nojekyll'), '');
-  return { name, outDir, appDir, bases, canonical, files: ['index.html', '404.html', ...files] };
+  return { name, outDir, appDir, bases, canonical, files: ['index.html', 'overlay.html', '404.html', ...files] };
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {

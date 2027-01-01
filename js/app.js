@@ -755,6 +755,21 @@
     return icsLoad;
   }
 
+  /** Streamer Mode (overlays for OBS): its files load in turn the first time it is opened, like js/ics.js above. */
+  let streamer = null;
+  const loadStreamer = () => [...$('lazy-scripts').content.querySelectorAll('[data-lazy="streamer"]')].reduce((before, t) => before.then(() => new Promise((ok, fail) => {
+    const src = t.getAttribute('src');
+    document.head.append(el('script', { src, onload: ok, onerror: () => fail(new Error(`${src} did not load`)) }));
+  })), Promise.resolve()).then(() => window.StreamerDialog.create({ source: window.StreamerSource, now: () => Date.now() }));
+  document.addEventListener('click', async (ev) => {
+    const b = ev.target.closest && ev.target.closest('[data-streamer]');
+    if (!b) return;
+    try { (await (streamer = streamer || loadStreamer())).open(b); } catch (e) {
+      streamer = null; // a dropped connection: the next press tries again
+      toast('Streamer Mode could not load', 'Check your connection, then try again.');
+    }
+  });
+
   /** The summary for the current choices, worked out at this moment; redone as time passes while the dialog is open. */
   function syncCalendar() {
     if (!Ics) {

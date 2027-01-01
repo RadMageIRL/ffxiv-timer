@@ -3,6 +3,27 @@
 Every version of FFXIV Timer and what changed in it, newest first. Dates are the day I released
 each one.
 
+## v0.13.0 (2027-01-01)
+
+Added
+- **Streamer Mode**: overlays of these timers for OBS. Its dialog opens from the top or the bottom of
+  the page. Pick timers and a look, watch the overlay live, and copy its address for a browser
+  source.
+- Its timers: Eorzea Time, sunrise and sunset, the next weather period, every reset, each data
+  center's Jumbo Cactpot drawing, the housing lottery, each of the 189 timed gathering nodes or
+  lists of them, and the weather of each supported zone.
+- Three layouts, a transparent, see-through or solid background, text size, colors, a shadow or
+  outline, and names, details, icons and a heading to turn on or off. The dialog also says what size
+  the browser source should have.
+- Everything is in the address: no account, and nothing is saved. Each source can have its own, and
+  the README lists every setting. Addresses of this version will keep working.
+- A reset marked "time unverified" on the page says Unverified in an overlay.
+- An overlay keeps counting when the connection drops, and picks up a new version of the page by
+  itself.
+- A small radmagelabs.com line is on by default and can be turned off.
+- Streamer Mode's files load only when you open it. The page's layout, settings and addresses are
+  unchanged.
+
 ## v0.12.0 (2026-11-18)
 
 Added

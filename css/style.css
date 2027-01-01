@@ -557,6 +557,10 @@ dialog .cal-done { min-height: 1.5em; font-size: 13px; color: var(--muted); }
 
 /* ---- narrow screens ---- */
 /* Tablets: the section links get a row of their own under the brand and the modes. */
+/* Streamer Mode, in the free room after the two modes, so that nothing moves for it. Where there is none (narrow pages,
+   and just above 1360 px, where the section links join that row) the footer has it. */
+.streamer-entry { color: var(--muted); font-size: 12px; white-space: nowrap; }
+@media (max-width: 959px), (min-width: 1361px) and (max-width: 1479px) { .streamer-entry { display: none; } }
 @media (min-width: 641px) and (max-width: 1360px) {
   .topbar { flex-wrap: wrap; row-gap: 6px; }
   .modes { margin-right: auto; }

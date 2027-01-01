@@ -1,4 +1,4 @@
-# FFXIV Timer v0.12.0
+# FFXIV Timer v0.13.0
 
 Eorzea Time, weather forecasts, weather transitions, resets, timed gathering nodes, market board
 prices and crafting costs for FINAL FANTASY XIV. No account and nothing to install. Your settings stay in your browser;
@@ -102,6 +102,88 @@ below up to Latest news) and **Market & Crafting** (market board prices and craf
   Nothing else goes with it.
 
 Zones without a verified weather table are named as not supported. They never get a guess.
+
+## Streamer Mode
+
+Overlays for OBS, or any other program with a browser source: Eorzea Time, sunrise and sunset, the
+next weather period, every reset, the Jumbo Cactpot drawings, the housing lottery, any timed
+gathering node or a list of them, and the weather of any supported zone. Open **Streamer Mode** at
+the top of the page (on a phone, at the bottom), pick timers and a look, watch the live preview,
+and copy the address. Everything is in that address. There is no account and nothing to install,
+nothing is saved, and every browser source can have its own.
+
+### Add it to OBS
+
+1. In Streamer Mode, press **Copy OBS URL**, and note the recommended width and height shown under
+   the preview.
+2. In OBS, under **Sources**, choose **+** and then **Browser**.
+3. Paste the address into **URL**, and enter the **Width** and **Height**.
+4. Leave **Custom CSS** as OBS fills it in, and confirm.
+5. For another set of timers, add another browser source with its own address.
+
+The overlay is transparent unless you choose a background, updates by itself, and keeps counting
+if the connection drops. It starts again correctly when OBS does, and it works with "Shutdown
+source when not visible" and "Refresh browser source when scene becomes active" on or off.
+
+### Examples
+
+- Eorzea Time and the next nodes to appear:  
+  <https://radmagelabs.com/ffxiv/overlay.html?v=1&events=eorzea-clock,next-nodes>
+- The botanist nodes that are up, then the next ones, five in all, on a dark background:  
+  <https://radmagelabs.com/ffxiv/overlay.html?v=1&events=all-botanist&bg=semi&rows=5>
+- Both resets and the weather in Middle La Noscea as a thin strip:  
+  <https://radmagelabs.com/ffxiv/overlay.html?v=1&events=daily-reset,weekly-reset,weather-middle-la-noscea&layout=compact>
+
+### The address
+
+The dialog writes it for you. By hand, anything left out has its default, a value that isn't
+allowed falls back to it, and unknown timers are left out. Version 1 addresses keep working: timer
+ids are never renamed and these defaults never change.
+
+| Setting | Values | Default | What it does |
+| --- | --- | --- | --- |
+| `v` | `1` | `1` | Version of the address format |
+| `events` | timer ids with commas between them, up to 24 | a few to start with | Which timers, in this order |
+| `layout` | `vertical`, `horizontal`, `compact` | `vertical` | How the timers are arranged |
+| `bg` | `transparent`, `semi`, `solid` | `transparent` | Background behind the timers |
+| `bgcolor` | 3 or 6 hex digits, without # | `0b0d12` | Background color for semi and solid |
+| `opacity` | 0 to 100 | `60` | How solid the semi background is, in percent |
+| `font` | 10 to 72 | `20` | Text size in pixels |
+| `color` | 3 or 6 hex digits, without # | `ffffff` | Text color |
+| `accent` | 3 or 6 hex digits, without # | the tracker's | Color of running timers, icons and the heading |
+| `gap` | 0 to 60 | `8` | Space between timers in pixels |
+| `pad` | 0 to 60 | `8` | Space around the timers in pixels |
+| `labels` | `1`, `0` | `1` | Timer names |
+| `details` | `1`, `0` | `1` | The second line: the place, the weather and the like |
+| `icons` | `1`, `0` | `1` | Icons |
+| `heading` | `1`, `0` | `0` | The tracker's name on top |
+| `fx` | `shadow`, `outline`, `none` | `shadow` | Shadow or outline that keeps text readable over a game |
+| `rows` | 1 to 10 | `3` | How many entries each list shows |
+| `brand` | `1`, `0` | `1` | The small radmagelabs.com line |
+
+The timers, by id:
+
+- **Eorzea:** `eorzea-clock`, `day-night`, `weather-change`
+- **Resets:** `daily-reset`, `weekly-reset`, `mini-cactpot`, `grand-company`, `leves`,
+  `jumbo-cactpot-` and the data center, such as `jumbo-cactpot-aether`
+- **Housing:** `housing-lottery`, `housing-entry`, `housing-results`
+- **Gathering:** `all-nodes`, `all-unspoiled`, `all-legendary`, `all-miner`, `all-botanist`,
+  `next-nodes`, and `node-` and a number for one node
+- **Weather:** `weather-` and the zone, such as `weather-middle-la-noscea`
+
+To find an id, tick the timer in the dialog and look at the address.
+
+### Good to know
+
+- A reset the page marks "time unverified" says Unverified in an overlay too.
+- Like the page, an overlay goes by the clock of the computer it runs on.
+- Stars, reminders, the weather transition search, market prices and crafting stay on the page.
+  There are no fishing timers, because the page has none.
+- A small radmagelabs.com line is shown by default. Turn off **Show RadMage Labs branding**
+  (`brand=0`) and it is gone, with no space left in its place.
+- An overlay stores nothing and contacts only the site it came from: it loads its files, then asks
+  for its own address every six hours to see whether there is a newer version. It is kept out of
+  search results.
 
 ## What a crafting estimate leaves out
 
@@ -220,7 +302,7 @@ browser tests use a fake Universalis instead (`tests/lib/fake-universalis.mjs`).
 ```
 node tests/run.mjs            # unit tests: clock, weather, transitions, resets, calendar files, data,
                               # build, the market's search and price client, the price function,
-                              # the recipe catalog and crafting costs
+                              # the recipe catalog and crafting costs, Streamer Mode
 node tests/smoke.mjs          # browser and base-path tests in headless Chrome (CHROME_PATH if needed)
 node tests/smoke-market.mjs   # Market & Crafting's Prices in headless Chrome, against a fake Universalis
 node tests/smoke-crafting.mjs # Crafting in headless Chrome, against the same fake Universalis
@@ -299,6 +381,11 @@ js/store.js             saved settings
 js/icons.js             weather icons
 js/news.js              Lodestone headlines: feed parsing and link checks
 js/resets.js            daily and weekly resets
+js/streamer-source.js   Streamer Mode: its timers, answered by the files above
+js/streamer-core.js     Streamer Mode: the address format and the overlay's drawing
+js/streamer-dialog.js   Streamer Mode: the dialog (loaded on first use)
+js/overlay.js           starts overlay.html
+overlay.html            the page an overlay address opens, with css/overlay.css
 js/ics.js               calendar files (loaded on first use)
 js/app.js               the page logic
 js/router.js            the address after # for both modes (loaded with the market)
