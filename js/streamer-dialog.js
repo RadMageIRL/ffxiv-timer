@@ -22,7 +22,7 @@ dialog.sm-dialog::backdrop { background: rgba(0, 0, 0, .6); }
 .sm-dialog .sm-head > div { flex: 1; min-width: 0; }
 .sm-dialog .sm-title { margin: 0; font-size: 19px; line-height: 1.25; color: var(--sm-text); }
 .sm-dialog .sm-lead { margin: 2px 0 0; font-size: 13px; color: var(--sm-dim); }
-.sm-dialog .sm-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 20px; padding: 14px 18px 18px; }
+.sm-dialog .sm-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; scrollbar-gutter: stable; overscroll-behavior: contain; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 20px; padding: 14px 18px 18px; }
 .sm-dialog .sm-side { position: sticky; top: 0; align-self: start; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; min-width: 0; }
 .sm-dialog .sm-controls { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; align-content: start; min-width: 0; }
 .sm-dialog .sm-foot { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 18px 12px; border-top: 1px solid var(--sm-line); }
@@ -294,7 +294,8 @@ dialog.sm-dialog::backdrop { background: rgba(0, 0, 0, .6); }
 
     /**
      * Scales the preview into its box. One that is taller than the box brings a scroll bar, and where that takes
-     * width, the preview is scaled once more, into what is left. Once is enough: it only gets smaller.
+     * width, the preview is scaled once more, into what is left. Once is enough: it only gets smaller, and the
+     * dialog's own scroll bar always has its room (.sm-body), so a section or a note that opens moves nothing.
      */
     function place() {
       const full = stage.offsetWidth - 2 * stage.clientLeft; // the width without a scroll bar, whether there is one now or not

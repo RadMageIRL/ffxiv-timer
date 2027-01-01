@@ -39,5 +39,13 @@ export async function previewCheck(page, { many, few, bars }) {
   }
   assert.deepEqual([first.tall, short.tall, short.bar], [0, 0, 0], 'a short one has no scroll bar, also after a tall one');
   assert.deepEqual([short.sx, again.sx], [first.sx, tall.sx], 'and each has its scale back');
+  // Everything below makes the dialog longer or shorter, and with it the dialog's own scroll bar comes and goes.
+  for (const open of [false, true]) {
+    await page.eval(`document.querySelectorAll('.sm-dialog details').forEach((d) => { d.dataset.was ??= d.open ? 'open' : ''; d.open = ${open}; })`);
+    await new Promise((r) => setTimeout(r, 150));
+    const r = await page.eval(READ);
+    assert.ok(r.over <= 0 && r.sideBar === 0 && r.across === 0 && r.sx === again.sx, `the same with every section ${open ? 'open' : 'closed'}: ${JSON.stringify(r)}, before ${again.sx}`);
+  }
+  await page.eval("document.querySelectorAll('.sm-dialog details').forEach((d) => { d.open = d.dataset.was === 'open'; delete d.dataset.was; })");
   await page.eval("document.querySelector('.sm-dialog').close()");
 }
