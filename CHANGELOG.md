@@ -3,6 +3,10 @@
 Every version of FFXIV Timer and what changed in it, newest first. Dates are the day I released
 each one.
 
+## Since v0.13.1
+
+- A link to [Streamer Tools](https://radmagelabs.com/streamer-tools/), the page with the overlays of all my trackers, in the footer. The title and description for search results are shorter. No timer changed.
+
 ## v0.13.1 (2027-01-01)
 
 Fixed

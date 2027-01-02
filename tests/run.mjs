@@ -685,17 +685,19 @@ test('index.html loads files that exist, engines before the page script', () => 
   const loaded = [...html.replace(lazy[0], '').matchAll(/<script src="([^"]+)"/g)].map((m) => m[1]);
   assert.ok(!loaded.includes('js/ics.js') && loaded.includes('js/eorzea.js') && loaded.includes('js/format.js'), JSON.stringify(loaded));
 });
-test('the page description counts the zones and nodes the site has', () => {
+test('the page title and description fit a search result and hold nothing that goes out of date: no version and no count', () => {
   const html = readFileSync(join(ROOT, 'index.html'), 'utf8');
-  const description = html.match(/<meta name="description" content="([^"]*)">/)[1];
-  assert.match(description, new RegExp(`\\b${DATA.zones.length} zones\\b`));
-  assert.match(description, new RegExp(`\\ball ${GDATA.nodes.length} unspoiled and legendary\\b`));
+  const description = html.match(/<meta name="description" content="([^"]*)">/)[1], title = html.match(/<title>([^<]*)<\/title>/)[1];
+  assert.equal(title, 'FFXIV Timer: Weather, Gathering Nodes, Resets &amp; Eorzea Clock');
+  assert.ok(description.length >= 110 && description.length <= 160, `${description.length}`);
+  assert.doesNotMatch(title + description, /\d/);
+  assert.match(description, /unspoiled and legendary gathering nodes/);
 });
 // The newest version heading in the changelog is the version everywhere else.
-test('the title, tagline, About and README all say the newest version in the changelog', () => {
+test('the tagline, About and README all say the newest version in the changelog, and the footer links to Streamer Tools', () => {
   const version = /^## v(\d+\.\d+(?:\.\d+)?) \(\d{4}-\d{2}-\d{2}\)$/m.exec(readFileSync(join(ROOT, 'CHANGELOG.md'), 'utf8'))[1];
   const html = readFileSync(join(ROOT, 'index.html'), 'utf8');
-  assert.ok(html.includes(`<title>FFXIV Timer v${version} - `), 'title');
+  assert.ok(html.slice(html.indexOf('<footer')).includes('<a href="https://radmagelabs.com/streamer-tools/">Streamer Tools</a>'), 'Streamer Tools');
   assert.ok(html.includes(`<span class="tagline">v${version} · `), 'tagline');
   assert.ok(html.includes(`<h2 id="about-title">FFXIV Timer v${version}</h2>`), 'About');
   assert.ok(readFileSync(join(ROOT, 'README.md'), 'utf8').startsWith(`# FFXIV Timer v${version}\n`), 'README');
